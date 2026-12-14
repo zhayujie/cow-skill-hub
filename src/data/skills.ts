@@ -2,10 +2,11 @@ export interface SkillData {
   name: string;
   displayName: string;
   description: string;
-  /** Optional English display name / description; empty falls back to the originals. */
+  /** Optional English display name / description / summary; empty falls back to the originals. */
   displayNameEn?: string;
   descriptionEn?: string;
   summary: string;
+  summaryEn?: string;
   version: string;
   author: string;
   category: 'community' | 'external';
@@ -403,13 +404,14 @@ function generateMockSkills(): SkillData[] {
   }));
 }
 
-/** Return the skill with display name and description in `lang` when available. */
+/** Return the skill with display name, description and summary in `lang` when available. */
 export function localizeSkill(skill: SkillData, lang: 'zh' | 'en'): SkillData {
   if (lang !== 'en') return skill;
   return {
     ...skill,
     displayName: skill.displayNameEn?.trim() || skill.displayName,
     description: skill.descriptionEn?.trim() || skill.description,
+    summary: skill.summaryEn?.trim() || skill.summary,
   };
 }
 

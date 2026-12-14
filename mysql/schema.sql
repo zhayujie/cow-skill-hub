@@ -48,6 +48,7 @@ CREATE TABLE IF NOT EXISTS skills (
   sha256           VARCHAR(128) NULL,
   display_name_en  VARCHAR(255) NULL,                              -- optional English display name
   description_en   TEXT NULL,                                      -- optional English description
+  summary_en       TEXT NULL,                                      -- optional English overview
   created_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at       DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT chk_skills_category CHECK (category IN ('community', 'external')),

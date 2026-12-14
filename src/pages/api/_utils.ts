@@ -37,6 +37,7 @@ export function parseSkillRow(row: Record<string, unknown>) {
     display_name_en: row.display_name_en || '',
     description_en: row.description_en || '',
     summary: row.summary,
+    summary_en: row.summary_en || '',
     version: row.version,
     author: row.author,
     category: row.category,

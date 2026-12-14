@@ -30,6 +30,7 @@ function rowToSkill(row: Record<string, unknown>): SkillData {
     displayNameEn: row.display_name_en as string || '',
     descriptionEn: row.description_en as string || '',
     summary: row.summary as string || '',
+    summaryEn: row.summary_en as string || '',
     version: row.version as string || '1.0.0',
     author: row.author as string || defaultAuthor(),
     category: row.category as SkillData['category'],
